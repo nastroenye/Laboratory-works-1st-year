@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1734197559 source:c:\program files\codeblocks\project_files\d11_zlatkovskiy\main.cpp
+	"D11_Zlatkovsk.h"
+	"D11_Zlatkovsk.cpp"
+	<iostream>
+
+1734197659 c:\program files\codeblocks\project_files\d11_zlatkovskiy\d11_zlatkovsk.h
+
+1734197623 c:\program files\codeblocks\project_files\d11_zlatkovskiy\d11_zlatkovsk.cpp
+	"D11_Zlatkovsk.h"
+	<iostream>
+

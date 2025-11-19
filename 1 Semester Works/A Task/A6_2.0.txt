@@ -1,0 +1,53 @@
+"""
+Matvey Zlatkovskiy
+Student ID: mz24039
+
+A6 - Given n and n integers (At first enter n then n numbers) Calculate the average value of odd numbers of the given numbers.
+
+Date of solution: 9/29/2024
+
+"""
+# Ask the user if they want to start the program. If they enter the invalid input - ask again for valid input. Loops until the valid input is entered.
+answer = input("Want to start? (y/n): ")
+while answer not in ["y", "n"]:
+    print("Please enter y or n.")
+    answer = input("Want to start? (y/n): ")
+# .lower automatically converts uppercases to lowercase. Loop to restart the program
+while answer.lower() == 'y':
+    # Ask user to enter two integers.
+    while True:
+        try:
+            n = int(input("Enter the number of integers. The number must be greater than 0: "))
+            if n > 0:
+                break
+            else: print("Error: The number must be greater than 0.")
+        except ValueError:
+            print("Error: Please enter the valid integer.")
+    sum_ = 0
+    count = 0
+    # Loop to enter the integers. Calculate sum of odd numbers.
+    for i in range(n):
+        while True:
+            try:
+                num = int(input(f"Enter number {i + 1}: "))
+                break
+            except ValueError:
+                print("Error: Please enter a valid integer.")
+        # Check if number is odd
+        if num % 2 != 0:
+            sum_ += num
+            count += 1
+    # Find the average value of integers. Print the result.
+    if count > 0:
+        average = sum_ / count
+        print(f"The average of odd numbers is {average:.2f}")
+    # If there are no odd numbers, print the message
+    else:
+        print("Error: No odd numbers were entered.")
+    # Ask if user wants to restart the program. If they enter the invalid input - ask again for valid input. Loops until the valid input is entered.
+    answer = input("Would you like to restart? (y/n): ")
+    while answer.lower() not in ['y', 'n']:
+        print("Please enter 'y' to restart or 'n' to quit.")
+        answer = input("Would you like to restart? (y/n): ")
+# If the answer is negative, print the message and end the program.
+print("Goodbye, have a nice day!")

@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1747592351 source:c:\program files\codeblocks\projectfiles\llggtest\linked_list.cpp
+	"linked_list.h"
+	<iostream>
+
+1747592351 c:\program files\codeblocks\projectfiles\llggtest\linked_list.h
+
+1747592658 source:c:\program files\codeblocks\projectfiles\llggtest\main.cpp
+	<iostream>
+	<cassert>
+	<vector>
+	"linked_list.h"
+

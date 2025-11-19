@@ -1,0 +1,58 @@
+"""
+Student: Matvey Zlatkovskiy
+Student ID: mz24039
+Task: B6 - Given three natural numbers which denote date (day, month, year). Create function which returns next date. The solution should also contain auxiliary functions for date validation and for leap year checking.
+Date of Solution: 30/10/2024
+"""
+# Leap year checker.
+def IsLeapYear(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+# Valid date checker.
+def IsValidDate(day, month, year):
+    if day < 1 or month < 1 or month > 12 or year < 1:
+        return False
+    # Day count for February. Check if it's leap year or not.
+    if month == 2:
+        DaysInMonth = 29 if IsLeapYear(year) else 28
+    # Day count for April, June, September and November.
+    elif month == 4 or month == 6 or month == 9 or month == 11:
+        DaysInMonth = 30
+    # Day count for other months.
+    else:
+        DaysInMonth = 31
+    # Is day within the range of days in month.
+    return day <= DaysInMonth
+# Calculate the next date.
+def NextDate(day, month, year):
+    if month == 2:
+        DaysInMonth = 29 if IsLeapYear(year) else 28
+    elif month == 4 or month == 6 or month == 9 or month == 11:
+        DaysInMonth = 30
+    else:
+        DaysInMonth = 31
+    # Next day.
+    day += 1
+    # Go to next month and reset day count if day number exceeds the day count in the current month.
+    if day > DaysInMonth:
+        day = 1
+        month += 1
+    # Go to next year and reset the month count if month number exceeds the 12.
+    if month > 12:
+        month = 1
+        year += 1
+    return day, month, year
+answer = 'y'
+while answer.lower() == 'y':
+    # Ask user to enter the date.
+    day, month, year = map(int, input("Please, enter a date as 'dd mm yyyy' using natural numbers: ").split())
+    # Show error if user enters invalid date.
+    while not IsValidDate(day, month, year):
+        day, month, year = map(int, input("ERROR! Invalid input. Please try again: ").split())
+    # Show next date from entered one.
+    day, month, year = NextDate(day, month, year)
+    print(f"The next date is: {day}/{month}/{year}")
+    # Ask user if they want to restart the code.
+    answer = input("Would you like to restart? (y/n): ")
+    # Show error if user enters invalid input.
+    while answer.lower() not in ['y', 'n']:
+        answer = input("ERROR! Invalid input. Please use 'y' to restart or 'n' to terminate the program: ")
